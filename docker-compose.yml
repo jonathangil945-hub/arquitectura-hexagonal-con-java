@@ -1,0 +1,16 @@
+# PostgreSQL 17 for development:  docker compose up -d
+services:
+  postgres:
+    image: postgres:17
+    container_name: school-sports-postgres
+    environment:
+      POSTGRES_USER: school_sports
+      POSTGRES_PASSWORD: school_sports_2026
+      POSTGRES_DB: school_sports
+      TZ: America/Bogota
+    ports:
+      - "5432:5432"
+    volumes:
+      - pg-data:/var/lib/postgresql/data
+volumes:
+  pg-data:

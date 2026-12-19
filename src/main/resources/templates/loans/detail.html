@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Préstamo')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<main class="container" style="max-width: 900px;">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1 class="h3 mb-0" th:text="'Préstamo N.º ' + ${loan.id}">Préstamo</h1>
+        <a th:href="@{/reports/loans/{id}/receipt.pdf(id=${loan.id})}" class="btn btn-outline-danger">
+            <i class="bi bi-file-earmark-pdf"></i> Comprobante PDF</a>
+    </div>
+    <div th:replace="~{fragments/layout :: flash}"></div>
+
+    <div class="row g-3">
+        <div class="col-md-7">
+            <div class="card p-3 h-100">
+                <dl class="row mb-0">
+                    <dt class="col-sm-5">Estado</dt>
+                    <dd class="col-sm-7">
+                        <span th:if="${loan.isOverdue(today)}" class="badge bg-danger"
+                              th:text="'Vencido hace ' + ${loan.daysOverdue(today)} + ' día(s)'">Vencido</span>
+                        <span th:unless="${loan.isOverdue(today)}" class="badge bg-primary" th:text="${loan.status.label}">Estado</span>
+                    </dd>
+                    <dt class="col-sm-5">Estudiante</dt>
+                    <dd class="col-sm-7" th:text="${loan.student.fullName} + ' · ' + ${loan.student.grade}">Estudiante</dd>
+                    <dt class="col-sm-5">Documento</dt>
+                    <dd class="col-sm-7" th:text="${loan.student.documentNumber}">123</dd>
+                    <dt class="col-sm-5">Implemento</dt>
+                    <dd class="col-sm-7" th:text="${loan.equipment.code} + ' · ' + ${loan.equipment.name}">Implemento</dd>
+                    <dt class="col-sm-5">Cantidad</dt>
+                    <dd class="col-sm-7" th:text="${loan.quantity}">1</dd>
+                    <dt class="col-sm-5">Fecha de préstamo</dt>
+                    <dd class="col-sm-7" th:text="${#temporals.format(loan.loanDate, 'dd/MM/yyyy')}">fecha</dd>
+                    <dt class="col-sm-5">Fecha límite</dt>
+                    <dd class="col-sm-7" th:text="${#temporals.format(loan.dueDate, 'dd/MM/yyyy')}">fecha</dd>
+                    <dt class="col-sm-5">Devolución / reporte</dt>
+                    <dd class="col-sm-7" th:text="${loan.returnDate} ? ${#temporals.format(loan.returnDate, 'dd/MM/yyyy')} : 'Pendiente'">—</dd>
+                    <dt class="col-sm-5">Entregado por</dt>
+                    <dd class="col-sm-7" th:text="${loan.lentBy}">docente</dd>
+                    <dt class="col-sm-5">Observaciones</dt>
+                    <dd class="col-sm-7" th:text="${loan.notes} ?: '—'">—</dd>
+                </dl>
+            </div>
+        </div>
+
+        <!-- State changes: only while the loan is ACTIVE -->
+        <div class="col-md-5" th:if="${loan.status.name() == 'ACTIVE'}">
+            <div class="card p-3 mb-3">
+                <h2 class="h6"><i class="bi bi-box-arrow-in-down text-success"></i> Registrar devolución</h2>
+                <form th:action="@{/loans/{id}/return(id=${loan.id})}" method="post">
+                    <textarea name="notes" class="form-control mb-2" rows="2" maxlength="120"
+                              placeholder="Observaciones (opcional)"></textarea>
+                    <button type="submit" class="btn btn-success w-100"><i class="bi bi-check2"></i> Marcar como devuelto</button>
+                </form>
+            </div>
+            <div class="card p-3">
+                <h2 class="h6"><i class="bi bi-x-octagon text-danger"></i> Reportar pérdida o daño</h2>
+                <form th:action="@{/loans/{id}/lost(id=${loan.id})}" method="post"
+                      onsubmit="return confirm('¿Confirma que el implemento se perdió o dañó? Se descontará del inventario.');">
+                    <textarea name="notes" class="form-control mb-2" rows="2" maxlength="120" required
+                              placeholder="¿Qué pasó? (obligatorio)"></textarea>
+                    <button type="submit" class="btn btn-outline-danger w-100">Reportar pérdida / daño</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <a th:href="@{/loans}" class="btn btn-link mt-3 px-0"><i class="bi bi-arrow-left"></i> Volver a préstamos</a>
+</main>
+<div th:replace="~{fragments/layout :: footer}"></div>
+</body>
+</html>

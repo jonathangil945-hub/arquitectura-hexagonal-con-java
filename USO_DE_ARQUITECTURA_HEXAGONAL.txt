@@ -1,0 +1,68 @@
+PROYECTO: PRESTAMO DE IMPLEMENTOS DEPORTIVOS
+============================================
+
+Nombre sugerido para el repositorio:
+prestamo-implementos-uso-arquitectura-hexagonal
+
+Descripcion sugerida:
+Aplicacion de prestamos de implementos deportivos desarrollada con Java y
+Spring Boot, aplicando arquitectura hexagonal.
+
+RESUMEN
+-------
+Aplicacion para administrar estudiantes, implementos deportivos e inventario,
+prestamos, devoluciones, perdidas y reportes. Incluye una interfaz web y una
+API REST.
+
+TECNOLOGIAS
+-----------
+- Java 21 y Gradle.
+- Spring Boot 3.5, Spring MVC, Thymeleaf y Spring Security para la aplicacion web.
+- Javalin para la API REST.
+- JDBI para persistencia, con PostgreSQL y un perfil H2 para demostraciones.
+- OpenPDF para generar reportes PDF.
+- JUnit 5 para pruebas automatizadas.
+
+ARQUITECTURA HEXAGONAL
+----------------------
+El dominio se mantiene separado de los frameworks y de la infraestructura.
+Los servicios del nucleo implementan casos de uso y dependen de puertos
+definidos como interfaces. Los adaptadores conectan esos puertos con las
+interfaces externas y los recursos de persistencia.
+
+- core/: modelos, reglas de negocio, excepciones y servicios de dominio.
+- port/in/: casos de uso que exponen las operaciones de la aplicacion.
+- port/out/: contratos para repositorios y generacion de reportes.
+- adapter/in/web/: interfaz web, controladores, formularios y seguridad.
+- adapter/in/rest/: controladores y DTO de la API REST.
+- adapter/out/persistence/: implementaciones de repositorios con JDBI.
+- adapter/out/pdf/: generacion de reportes PDF.
+- config/BeanConfiguration.java: raiz de composicion que conecta los puertos
+  con sus adaptadores.
+
+La interfaz web y la API REST usan los mismos casos de uso; las reglas de
+negocio no quedan duplicadas en cada interfaz.
+
+VALIDACION REALIZADA
+--------------------
+Se resolvieron las dependencias con Gradle, se construyo el ejecutable Spring
+Boot y se ejecutaron las pruebas automatizadas: 31 pruebas aprobadas.
+
+COMO EJECUTAR EN WINDOWS
+------------------------
+Desde la carpeta del proyecto, ejecutar con la base H2 en memoria:
+
+    .\gradlew.bat bootRun --args="--spring.profiles.active=h2"
+
+La aplicacion web queda disponible en http://localhost:8080 y la API REST en
+http://localhost:7171/api.
+
+Para ejecutar las pruebas:
+
+    .\gradlew.bat test
+
+NOTA ANTES DE PUBLICAR
+----------------------
+Antes de hacer publico el repositorio, revisar la configuracion y reemplazar
+las credenciales y claves de demostracion. No publicar contrasenas, claves
+reales ni datos personales.

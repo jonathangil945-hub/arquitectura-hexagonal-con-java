@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Error del servidor')}"></head>
+<body>
+<main class="container d-flex align-items-center justify-content-center" style="min-height: 80vh;">
+    <div class="card p-5 text-center" style="max-width: 520px;">
+        <i class="bi bi-bug" style="font-size: 3rem; color: var(--app-accent);"></i>
+        <div class="error-code mt-2">500</div>
+        <h1 class="h4 mt-2">Error del servidor</h1>
+        <p class="text-muted">Ocurrió un problema inesperado. Intente de nuevo en unos minutos; si persiste, avise al administrador.</p>
+        <div class="d-flex gap-2 justify-content-center">
+            <a th:href="@{/}" class="btn btn-primary"><i class="bi bi-house"></i> Ir al inicio</a>
+            <a href="javascript:history.back()" class="btn btn-outline-secondary">Volver</a>
+        </div>
+    </div>
+</main>
+</body>
+</html>

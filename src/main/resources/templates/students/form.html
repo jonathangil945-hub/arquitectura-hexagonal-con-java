@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${editing} ? 'Editar estudiante' : 'Nuevo estudiante')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<main class="container" style="max-width: 720px;">
+    <h1 class="h3 mb-3" th:text="${editing} ? 'Editar estudiante' : 'Nuevo estudiante'">Estudiante</h1>
+    <div th:replace="~{fragments/layout :: flash}"></div>
+
+    <div class="card p-4">
+        <form th:action="${editing} ? @{/students/{id}(id=${studentId})} : @{/students}" th:object="${form}" method="post">
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label class="form-label" for="documentNumber">Documento de identidad</label>
+                    <input type="text" class="form-control" id="documentNumber" th:field="*{documentNumber}"
+                           th:readonly="${editing}" placeholder="Solo números" required>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label" for="grade">Grado y grupo</label>
+                    <input type="text" class="form-control" id="grade" th:field="*{grade}" placeholder="Ej: 6A, 10B" required>
+                </div>
+                <div class="col-12">
+                    <label class="form-label" for="fullName">Nombre completo</label>
+                    <input type="text" class="form-control" id="fullName" th:field="*{fullName}" required>
+                </div>
+                <div class="col-12">
+                    <label class="form-label" for="email">Correo (opcional)</label>
+                    <input type="email" class="form-control" id="email" th:field="*{email}">
+                </div>
+                <div class="col-12" th:if="${editing}">
+                    <div class="form-check form-switch">
+                        <input class="form-check-input" type="checkbox" id="active" th:field="*{active}">
+                        <label class="form-check-label" for="active">Activo (los inactivos no pueden recibir préstamos)</label>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-4 d-flex gap-2">
+                <button type="submit" class="btn btn-primary"><i class="bi bi-save"></i> Guardar</button>
+                <a th:href="@{/students}" class="btn btn-outline-secondary">Cancelar</a>
+            </div>
+        </form>
+    </div>
+</main>
+<div th:replace="~{fragments/layout :: footer}"></div>
+</body>
+</html>

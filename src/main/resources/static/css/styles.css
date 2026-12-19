@@ -1,0 +1,34 @@
+:root {
+    --app-primary: #0d47a1;
+    --app-accent: #ff8f00;
+}
+
+body {
+    background-color: #f4f6fb;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main { flex: 1; }
+
+.app-navbar { background: linear-gradient(90deg, var(--app-primary), #1565c0); }
+
+.btn-primary { background-color: var(--app-primary); border-color: var(--app-primary); }
+.btn-primary:hover { background-color: #0b3c8a; border-color: #0b3c8a; }
+
+.card { border: none; box-shadow: 0 1px 4px rgba(0, 0, 0, .08); }
+
+.stat-card .stat-value { font-size: 2rem; font-weight: 700; color: var(--app-primary); }
+.stat-card .stat-icon { font-size: 2rem; color: var(--app-accent); }
+
+.table thead th { background-color: #e8eef9; color: #1a2b4c; font-weight: 600; }
+
+.row-overdue td { background-color: #fdecea !important; }
+
+.login-wrapper {
+    min-height: 100vh;
+    background: linear-gradient(135deg, var(--app-primary), #42a5f5);
+}
+
+.error-code { font-size: 5rem; font-weight: 800; color: var(--app-primary); line-height: 1; }

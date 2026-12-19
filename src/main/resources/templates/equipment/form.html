@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${editing} ? 'Editar implemento' : 'Nuevo implemento')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<main class="container" style="max-width: 720px;">
+    <h1 class="h3 mb-3" th:text="${editing} ? 'Editar implemento' : 'Nuevo implemento'">Implemento</h1>
+    <div th:replace="~{fragments/layout :: flash}"></div>
+
+    <div class="card p-4">
+        <form th:action="${editing} ? @{/equipment/{id}(id=${equipmentId})} : @{/equipment}" th:object="${form}" method="post">
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <label class="form-label" for="code">Código</label>
+                    <input type="text" class="form-control text-uppercase" id="code" th:field="*{code}"
+                           th:readonly="${editing}" placeholder="BAL-001" required>
+                </div>
+                <div class="col-md-8">
+                    <label class="form-label" for="name">Nombre</label>
+                    <input type="text" class="form-control" id="name" th:field="*{name}" required>
+                </div>
+                <div class="col-md-8">
+                    <label class="form-label" for="category">Categoría</label>
+                    <select class="form-select" id="category" th:field="*{category}" required>
+                        <option value="">-- Seleccione --</option>
+                        <option th:each="c : ${categories}" th:value="${c}" th:text="${c.label}">Categoría</option>
+                    </select>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label" for="totalQuantity">Unidades totales</label>
+                    <input type="number" min="0" max="500" class="form-control" id="totalQuantity" th:field="*{totalQuantity}" required>
+                    <div class="form-text" th:if="${editing}" th:text="'Prestadas ahora: ' + ${lent}">Prestadas</div>
+                </div>
+            </div>
+            <div class="mt-4 d-flex gap-2">
+                <button type="submit" class="btn btn-primary"><i class="bi bi-save"></i> Guardar</button>
+                <a th:href="@{/equipment}" class="btn btn-outline-secondary">Cancelar</a>
+            </div>
+        </form>
+    </div>
+</main>
+<div th:replace="~{fragments/layout :: footer}"></div>
+</body>
+</html>

@@ -1,0 +1,24 @@
+PRÉSTAMO DE IMPLEMENTOS DEPORTIVOS - cómo ejecutarlo
+=====================================================
+
+1) Base de datos (PostgreSQL + pgAdmin)
+   En pgAdmin, conectado como postgres, ejecutar:
+       CREATE ROLE school_sports LOGIN PASSWORD 'school_sports_2026';
+       CREATE DATABASE school_sports OWNER school_sports ENCODING 'UTF8';
+   Luego, para cargar los mismos datos que tengo yo:
+       clic derecho en la base school_sports > Query Tool,
+       abrir el archivo school_sports.sql (icono de carpeta) y presionar F5.
+   (Si no lo restauras, la app crea las tablas y datos de prueba sola al arrancar.)
+
+2) Abrir en IntelliJ IDEA
+   File > Open... y elegir la carpeta que tiene build.gradle
+   (debe aparecer el panel "Gradle" a la derecha). SDK: Java 21.
+
+3) Ejecutar
+   Botón verde ▶ junto a SchoolSportsApplication (o: gradlew.bat bootRun)
+
+4) Usar
+   Parte gráfica:  http://localhost:8080   (admin / admin123  ó  docente / docente123)
+   API REST:       http://localhost:7171/api   (encabezado X-API-KEY: colegio-2026)
+
+Más detalles en README.md

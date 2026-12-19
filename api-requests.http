@@ -1,0 +1,104 @@
+### =====================================================================
+### REST API (Javalin) - run each request from IntelliJ (HTTP Client).
+### The app must be running. Every /api request needs the X-API-KEY header.
+### =====================================================================
+@base = http://localhost:7171/api
+@key = colegio-2026
+
+### Health check (no key needed)
+GET {{base}}/health
+
+### List students
+GET {{base}}/students
+X-API-KEY: {{key}}
+
+### Create a student
+POST {{base}}/students
+X-API-KEY: {{key}}
+Content-Type: application/json
+
+{
+  "documentNumber": "1052409999",
+  "fullName": "Daniela Cárdenas Mora",
+  "grade": "9A",
+  "email": "daniela.cardenas@colegio.edu.co"
+}
+
+### Update a student
+PUT {{base}}/students/1
+X-API-KEY: {{key}}
+Content-Type: application/json
+
+{
+  "fullName": "Valentina Rojas Pérez",
+  "grade": "6B",
+  "email": "valentina.rojas@colegio.edu.co",
+  "active": true
+}
+
+### List equipment
+GET {{base}}/equipment
+X-API-KEY: {{key}}
+
+### Create equipment (category: BALL, RACKET, NET, PROTECTION, TRAINING, OTHER)
+POST {{base}}/equipment
+X-API-KEY: {{key}}
+Content-Type: application/json
+
+{
+  "code": "BAL-010",
+  "name": "Balón de balonmano",
+  "category": "BALL",
+  "totalQuantity": 6
+}
+
+### List loans (optional filter: ?status=ACTIVE | RETURNED | LOST)
+GET {{base}}/loans?status=ACTIVE
+X-API-KEY: {{key}}
+
+### Overdue loans
+GET {{base}}/loans/overdue
+X-API-KEY: {{key}}
+
+### Create a loan (the loan date is today)
+POST {{base}}/loans
+X-API-KEY: {{key}}
+Content-Type: application/json
+
+{
+  "studentId": 3,
+  "equipmentId": 2,
+  "quantity": 1,
+  "dueDate": "2026-11-13",
+  "lentBy": "docente",
+  "notes": "Práctica de baloncesto"
+}
+
+### Return a loan (state ACTIVE -> RETURNED)
+PATCH {{base}}/loans/1/return
+X-API-KEY: {{key}}
+Content-Type: application/json
+
+{ "notes": "Llegó en buen estado" }
+
+### Report a loan as lost (state ACTIVE -> LOST)
+PATCH {{base}}/loans/4/lost
+X-API-KEY: {{key}}
+Content-Type: application/json
+
+{ "notes": "Se rompió un lazo" }
+
+### PDF report of loans in a date range
+GET {{base}}/reports/loans?from=2026-11-01&to=2026-11-30
+X-API-KEY: {{key}}
+
+### PDF receipt of one loan
+GET {{base}}/reports/loans/1/receipt
+X-API-KEY: {{key}}
+
+### Error example: without API key -> 401
+GET {{base}}/students
+
+### Error example: not found -> 404
+GET {{base}}/students/9999
+X-API-KEY: {{key}}

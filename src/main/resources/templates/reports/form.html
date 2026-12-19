@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Reportes')}"></head>
+<body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<main class="container" style="max-width: 720px;">
+    <h1 class="h3 mb-3"><i class="bi bi-file-earmark-pdf"></i> Reportes PDF</h1>
+    <div th:replace="~{fragments/layout :: flash}"></div>
+
+    <div class="card p-4 mb-3">
+        <h2 class="h5">Préstamos por rango de fechas</h2>
+        <p class="text-muted small">Lista los préstamos realizados entre dos fechas, con su estado y un resumen.</p>
+        <form th:action="@{/reports/loans.pdf}" method="get">
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <label class="form-label" for="from">Desde</label>
+                    <input type="date" class="form-control" id="from" name="from" th:value="${from}" required>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label" for="to">Hasta</label>
+                    <input type="date" class="form-control" id="to" name="to" th:value="${to}" required>
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label" for="status">Estado</label>
+                    <select class="form-select" id="status" name="status">
+                        <option value="">Todos</option>
+                        <option th:each="s : ${statuses}" th:value="${s}" th:text="${s.label}">Estado</option>
+                    </select>
+                </div>
+            </div>
+            <button type="submit" class="btn btn-danger mt-3"><i class="bi bi-download"></i> Descargar PDF</button>
+        </form>
+    </div>
+
+    <div class="card p-4">
+        <h2 class="h5">Comprobante de un préstamo</h2>
+        <p class="text-muted small mb-0">Se descarga desde el detalle de cada préstamo (botón <em>Comprobante PDF</em>),
+            para imprimirlo y que lo firmen el estudiante y el docente.</p>
+    </div>
+</main>
+<div th:replace="~{fragments/layout :: footer}"></div>
+</body>
+</html>

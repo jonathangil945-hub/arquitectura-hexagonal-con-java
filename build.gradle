@@ -1,0 +1,59 @@
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '3.5.7'
+}
+
+group = 'co.edu.usta'
+version = '1.0.0'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // Spring Boot versions as a Gradle "platform" (BOM). Unlike the
+    // io.spring.dependency-management plugin, a platform does not force
+    // versions down, so Javalin 7 keeps the Jetty 12 / Kotlin versions it needs.
+    implementation platform(org.springframework.boot.gradle.plugin.SpringBootPlugin.BOM_COORDINATES)
+    testImplementation platform(org.springframework.boot.gradle.plugin.SpringBootPlugin.BOM_COORDINATES)
+
+    // ----- Adapter IN: HTML views (Spring MVC + Thymeleaf + Security) -----
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    implementation 'org.springframework.boot:spring-boot-starter-thymeleaf'
+    implementation 'org.springframework.boot:spring-boot-starter-security'
+    implementation 'org.thymeleaf.extras:thymeleaf-extras-springsecurity6'
+
+    // ----- Adapter IN: REST API (Javalin 7, runs on its own port) -----
+    implementation 'io.javalin:javalin:7.2.4'
+
+    // ----- Adapter OUT: persistence (JDBI + PostgreSQL; H2 only for the "h2" demo profile) -----
+    implementation 'org.springframework.boot:spring-boot-starter-jdbc' // DataSource + schema.sql/data.sql
+    implementation 'org.jdbi:jdbi3-core:3.52.1'
+    runtimeOnly 'org.postgresql:postgresql'
+    runtimeOnly 'com.h2database:h2'
+
+    // ----- Adapter OUT: PDF reports -----
+    implementation 'com.github.librepdf:openpdf:1.3.43'
+
+    // ----- Tests -----
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+    testLogging {
+        events 'passed', 'skipped', 'failed'
+        exceptionFormat 'full'
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
